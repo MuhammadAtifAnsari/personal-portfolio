@@ -144,13 +144,19 @@ main {
     rgba(53, 38, 95, 0.15) 45%,
     #070b1a 80%
   );
-  height: 520px;
   margin-top: 10px;
+  min-height: 550px;
+  height: auto;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px
 }
 
-/* .left-hero {
-  flex-wrap: wrap;
-} */
+.left-hero {
+  flex: 1.2;
+}
 
 .left-hero #hello {
   border: 1px solid black;
@@ -265,6 +271,29 @@ main {
 
 .social-icons i {
   font-size: 30px;
+  transition: 0.3s ease ;
+}
+
+.social-icons i:hover{
+  color: #713cff;
+  transform: translateY(-5px);
+  transition: 0.3s ease ;
+}
+
+.right-hero {
+  flex: 0.8;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.right-hero img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  border-radius: 20px;
+  -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
 }
 
 .about {
@@ -431,6 +460,15 @@ main {
 .skill-card i {
   font-size: 40px;
 }
+
+.tailwind i { color: #38bdf8; }
+.api i { color: #a855f7; }
+.vercel i { color: #f8fafc; }
+.firebase i { color: #ffca28; } /* Firebase Yellow-Orange */
+.git i { color: #f05032; }      /* Git Orange-Red */
+.github i { color: #f8fafc; }   /* GitHub Crisp White */
+.postman i { color: #ff6c37; }  /* Postman Orange */
+
 
 .skill-card span {
   font-size: 14px;
@@ -646,12 +684,12 @@ main {
   color: #ffffff;
 }
 
-/* Mobile & Tablet Responsive */
+/* Mobile & Tablet Responsive
 @media (max-width: 900px) {
   .projects-grid {
     grid-template-columns: 1fr;
   }
-}
+} */
 
 /* ================= CONTACT SECTION ================= */
 .contact {
@@ -872,6 +910,16 @@ header {
   z-index: 1000; /* Scroll karne par content navbar ke neeche rahega */
 }
 
+#typing-text {
+  color: #a855f7; /* Khilta hua purple color */
+}
+
+/* Blinking Cursor ka Color */
+.typed-cursor {
+  color: #c084fc;
+}
+
+
 /* ================= LAPTOP & TABLET (Max-Width: 1024px) ================= */
 @media (max-width: 1024px) {
   main {
@@ -946,13 +994,17 @@ header {
   }
 
   .hero {
-    height: auto; /* Fixed 520px hataya taake content kate nahi */
+    height: auto; 
     padding: 30px 0 50px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
   }
+
+.left-hero {
+  flex: 1.15;
+}
 
   .left-hero #hello {
     margin-top: 20px;
@@ -1066,5 +1118,23 @@ header {
     flex-wrap: wrap;
     justify-content: center;
     gap: 15px;
+  }
+}
+
+
+/* Mobile Screens par Image ko Balanced Rakhne ke Liye */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .right-hero {
+    justify-content: center;
+    margin-top: 30px;
+  }
+
+  .right-hero img {
+    max-width: 300px;
   }
 }
